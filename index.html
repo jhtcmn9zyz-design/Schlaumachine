@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Meine Suche</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #8000ff, #c084fc);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+    }
+
+    .container {
+        text-align: center;
+        width: 90%;
+        max-width: 500px;
+    }
+
+    h1 {
+        font-size: 45px;
+        margin-bottom: 15px;
+    }
+
+    p {
+        font-size: 18px;
+    }
+
+    .search-box {
+        display: flex;
+        gap: 8px;
+        margin-top: 30px;
+    }
+
+    input {
+        flex: 1;
+        padding: 15px;
+        border: none;
+        border-radius: 12px;
+        font-size: 16px;
+        outline: none;
+        min-width: 0;
+    }
+
+    button {
+        padding: 15px 20px;
+        border: none;
+        border-radius: 12px;
+        background: #4b0082;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #31005c;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🔎 Meine Suche</h1>
+    <p>Was möchtest du suchen?</p>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="suchfeld"
+            placeholder="Hier etwas eingeben..."
+        >
+
+        <button onclick="suchen()">Suchen</button>
+    </div>
+
+</div>
+
+<script>
+function suchen() {
+    let text = document.getElementById("suchfeld").value;
+
+    if (text.trim() !== "") {
+        window.open(
+            "https://www.google.com/search?q=" + encodeURIComponent(text),
+            "_blank"
+        );
+    }
+}
+
+document.getElementById("suchfeld").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        suchen();
+    }
+});
+</script>
+
+</body>
+</html>
